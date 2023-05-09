@@ -33,8 +33,8 @@ Search strategy:
 |    Command                |  Comment  |
 |---------------------------|-----------|
 | `--species-tree-search {HYBRID, REROOT, EVAL, SKIP}`  | Sets the species tree search strategy. `HYBRID` will run the standard search strategy (a mix of transfer-guided and local SPR moves). `REROOT` only re-estimate the root of the starting species tree. `EVAL` (default) does not optimize the species tree topology but estimates model parameters. `SKIP` skips this step. |
-| `--infer-speciation-order`  | Estimate the order of speciation events (relative dating) on the species tree. Only makes sense with the `UnrootedDTL` model and the `RELDATED` transfer constraint.|
-| `--max-clade-split-ratio <value>`  | Filter out families such that `ccp_size` / `gene_tree_size`  < `value1. The rational is that families with too many clades in their CCPs are not that informative and slow down computations. Default is `-1.0` (no filtering) |
+| `--infer-speciation-order`  | Estimate the order of speciation events (relative dating) on the species tree. Only makes sense with the `UnrootedDTL` model and the `RELDATED` transfer constraint. This steps is run right after the species tree inference.|
+
 
 
 Trimming: 
@@ -42,7 +42,7 @@ Trimming:
 |    Command                |  Comment  |
 |---------------------------|-----------|
 | `--min-covered-species <value>`  | Filter out the families that cover strictly less than `value` species. Default is `4` |
-| `--min-covered-species <value>`  |  |
+| `--max-clade-split-ratio <value>`  | Filter out families such that `ccp_size` / `gene_tree_size`  < `value1. The rational is that families with too many clades in their CCPs are not that informative and slow down computations. Default is `-1.0` (no filtering) |
 | `--trim-family-ratio <proportion>`  | Filter out a proportion of the families with the highest CCP sizes. Default is `0.0`, max is `1.0`). This mostly exists for experimental purposes.  |
 
 
@@ -51,10 +51,10 @@ Transfer highways:
 
 |    Command                |  Comment  |
 |---------------------------|-----------|
-| `--seed <value>`  | Random seed. Default is 123. |
-| `--seed <value>`  | Random seed. Default is 123. |
-| `--seed <value>`  | Random seed. Default is 123. |
-| `--seed <value>`  | Random seed. Default is 123. |
+| `--highways`  | Enables transfer highway inference. |
+| `--highway-candidates-file <filepath>`  | TODO document|
+| `--highway-candidates-step1 <filepath>`  | TODO document |
+| `--highway-candidates-step2 <filepath>`  | TODO document |
 
 
 
