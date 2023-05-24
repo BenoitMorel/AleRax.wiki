@@ -12,8 +12,9 @@ General commands:
 | `-f`, `--families <value>`     | Families file to describe per-family MSA, gene tree etc. (Uses the same [syntax](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#families-file) as GeneRax) |
 | `-s`, `--species-tree {filepath, random, MiniNJ}`     | Starting species tree. If the species tree is given as a file path, the corresponding file should contain one rooted bifurcating tree in newick format. `random` and `MiniNJ` generate a starting tree for species tree inference. `random` generates a random rooted species tree. `MiniNJ`infers a starting species tree from the gene trees with our distance method MiniNJ (see SpeciesRax paper). ) |
 | `-p`, `--prefix <value>`     | Output directory. This directory will be created. 
-| `--seed <value>`  | Random seed. Default is 123. |
 | `-g, --gene-tree-samples <value>`  | Number of output reconciled gene tree samples per family. Default is `100`. |
+| `--seed <value>`  | Random seed. Default is 123. |
+
 
 
 Reconciliation model:
