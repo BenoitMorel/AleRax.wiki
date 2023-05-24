@@ -35,7 +35,7 @@ Search strategy:
 
 |    Command                |  Comment  |
 |---------------------------|-----------|
-| `--species-tree-search {HYBRID, REROOT, EVAL, SKIP}`  | Sets the species tree search strategy. `HYBRID` will run the standard search strategy (a mix of transfer-guided and local SPR moves). `REROOT` only re-estimate the root of the starting species tree. `EVAL` (default) does not optimize the species tree topology but estimates model parameters. `SKIP` skips this step. |
+| `--species-tree-search {HYBRID, REROOT, EVAL, SKIP}`  | Sets the species tree search strategy. `HYBRID` will run the standard search strategy (a mix of transfer-guided and local SPR moves). `REROOT` only re-estimate the root of the starting species tree.`SKIP` (default) skips the species tree search step. |
 | `--infer-speciation-order`  | Estimate the order of speciation events (relative dating) on the species tree. Only makes sense with the `UnrootedDTL` model and the `RELDATED` transfer constraint. This steps is run right after the species tree inference.|
 
 
