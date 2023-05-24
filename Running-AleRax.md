@@ -27,6 +27,7 @@ Reconciliation model:
 | `--gene-tree-rooting {UNIFORM, ROOTED}`  | If set to `UNIFORM` (default value): gene trees are considered as unrooted, even if the input gene trees are rooted. If set to `ROOTED` the input gene trees must be rooted and AleRax will not consider the alternative root positions.|
 | `--fraction-missing-file <filepath>`  | File with per-species fraction of missing genes (TODO: document) |
 | `--species-categories <filepath>`  | File that defines species subtrees that share the same model parameters. (TODO: document) |
+| `--origination {UNIFORM, ROOT, LCA} ` | Indicates how to set the origination probabilities. `UNIFORM` (default value) sets  the same origination probability for each species. `ROOT` only allows origination from the root of the species tree. `LCA` only allows origination from the lowest common ancestor of the species that are covered by the gene family.|
 
 Search strategy:
 
