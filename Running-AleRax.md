@@ -106,7 +106,7 @@ bacteria
 bacteria1
 eukaryota
 ```
-then `bacteria1` will have another set of probabilities that the rest of the nodes under `bacteria`.
+then `bacteria1` will have another set of probabilities than the rest of the nodes under `bacteria`.
 
 If you don't provide the root of the species tree in `categories.txt`, it will automatically be added.
 
