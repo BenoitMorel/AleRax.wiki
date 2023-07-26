@@ -87,6 +87,28 @@ gene_tree = mrbayes_trees_3.newick
 mapping = mapping_file_3.link
 ```
 
+# --species-categories file
+
+`--species-categories categories.txt` allows you to define species subtrees that will share the same DTL rates. For instance, if the species tree is:
+```
+(((bacteria1,bacteria2),bacteria3)bacteria,((eukaryota1,eukaryota2),eukaryota3)eukaryota);
+``` 
+and the content of `categories.txt` is:
+```
+bacteria
+eukaryota
+```
+Then all species nodes under `bacteria` will share the same DTL probabilities, and all species nodes under `eukaryota` will share another set of DTL probabilities, allowing Bacteria and Eukaryota to be duplicated/lost/transferred at different rates.
+
+If you use the following file instead:
+```
+bacteria
+bacteria1
+eukaryota
+```
+then `bacteria1` will have another set of probabilities that the rest of the nodes under `bacteria`.
+
+If you don't provide the root of the species tree in `categories.txt`, it will automatically be added.
 
 
 
