@@ -2,7 +2,7 @@ Note that some links point to [GeneRax](https://github.com/BenoitMorel/GeneRax) 
 
 # Command line interface
 
-To parallelize computations, please call `AleRax` with `mpiexec`. (`mpiexec -np NUMBER_OF_CORES build/bin/alerax [arguments]).
+To parallelize computations, please call `AleRax` with `mpiexec`. (`mpiexec -np NUMBER_OF_CORES build/bin/alerax [arguments]`).
 
 General commands:
 
