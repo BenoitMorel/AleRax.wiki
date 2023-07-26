@@ -9,7 +9,7 @@ General commands:
 |    Command                |  Comment  |
 |---------------------------|-----------|
 | `-h`, `--help`  | Print the help message |
-| `-f`, `--families <value>`     | Families file to describe per-family MSA, gene tree etc. (Uses the same [syntax](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#families-file) as GeneRax) |
+| `-f`, `--families <value>`     | Family file with the paths to the gene tree and mapping files. |
 | `-s`, `--species-tree {filepath, random, MiniNJ}`     | Starting species tree. If the species tree is given as a file path, the corresponding file should contain one rooted bifurcating tree in newick format. `random` and `MiniNJ` generate a starting tree for species tree inference. `random` generates a random rooted species tree. `MiniNJ`infers a starting species tree from the gene trees with our distance method MiniNJ (see SpeciesRax paper). ) |
 | `-p`, `--prefix <value>`     | Output directory. This directory will be created. 
 | `-g, --gene-tree-samples <value>`  | Number of output reconciled gene tree samples per family. Default is `100`. |
@@ -61,7 +61,31 @@ Transfer highways:
 
 
 
+# Families file
 
+* The family file allows you to specify per-family input files.
+* In a family file, everything after a `#` will be ignored. 
+* The file should start with the tag `[FAMILIES]`.
+* A family block starts with `-` and the family name. A family block contains:
+  * the path to the gene tree distribution (a file with one newick string per line) 
+  * the path to the gene to species mapping file (see this [page](https://github.com/BenoitMorel/GeneRax/wiki/Gene-to-species-mapping) from the GeneRax wiki)
+
+Please note that GeneRax only supports taxon names that [raxml-ng](https://github.com/amkozlov/raxml-ng/) supports: in particular, taxon labels with spaces, tabs, newlines, commas, colons, semicolons and parenthesis are invalid.
+
+
+Example:
+```
+[FAMILIES] # this is a comment
+- family_1
+gene_tree = mrbayes_trees_1.newick
+mapping = mapping_file_1.link
+- family_2
+gene_tree = mrbayes_trees_2.newick
+mapping = mapping_file_2.link
+- family_3
+gene_tree = mrbayes_trees_3.newick
+mapping = mapping_file_3.link
+```
 
 
 
