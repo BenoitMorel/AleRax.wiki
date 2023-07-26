@@ -9,7 +9,7 @@ General commands:
 |    Command                |  Comment  |
 |---------------------------|-----------|
 | `-h`, `--help`  | Print the help message |
-| `-f`, `--families <value>`     | Family file with the paths to the gene tree and mapping files. |
+| `-f`, `--families <value>`     | Family file with the paths to the gene tree and mapping files. More information [here](https://github.com/BenoitMorel/AleRax/wiki/Running-AleRax#families-file)|
 | `-s`, `--species-tree {filepath, random, MiniNJ}`     | Starting species tree. If the species tree is given as a file path, the corresponding file should contain one rooted bifurcating tree in newick format. `random` and `MiniNJ` generate a starting tree for species tree inference. `random` generates a random rooted species tree. `MiniNJ`infers a starting species tree from the gene trees with our distance method MiniNJ (see SpeciesRax paper). ) |
 | `-p`, `--prefix <value>`     | Output directory. This directory will be created. 
 | `-g, --gene-tree-samples <value>`  | Number of output reconciled gene tree samples per family. Default is `100`. |
@@ -28,7 +28,7 @@ Reconciliation model:
 | `--speciation-probability-categories <value>`  | Set the number of gamma categories for the speciation probabilities: each category will have a different multiplier for the speciation probabilities. Default is `1`. The runtime is linear to the number of categories. This is an experimental parameter, there is no evidence that it improves the inference accuracy.|
 | `--gene-tree-rooting {UNIFORM, ROOTED}`  | If set to `UNIFORM` (default value): gene trees are considered as unrooted, even if the input gene trees are rooted. If set to `ROOTED` the input gene trees must be rooted and AleRax will not consider the alternative root positions.|
 | `--fraction-missing-file <filepath>`  | File with per-species fraction of missing genes (TODO: document) |
-| `--species-categories <filepath>`  | File that defines species subtrees that share the same model parameters. (TODO: document) |
+| `--species-categories <filepath>`  | File that defines species subtrees that share the same model parameters. More information [here](https://github.com/BenoitMorel/AleRax/wiki/Running-AleRax#--species-categories-file)|
 | `--origination {UNIFORM, ROOT, LCA} ` | Indicates how to set the origination probabilities. `UNIFORM` (default value) sets  the same origination probability for each species. `ROOT` only allows origination from the root of the species tree. `LCA` only allows origination from the lowest common ancestor of the species that are covered by the gene family.|
 
 Search strategy:
