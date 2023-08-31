@@ -9,7 +9,7 @@ General commands:
 |    Command                |  Comment  |
 |---------------------------|-----------|
 | `-h`, `--help`  | Print the help message |
-| `-f`, `--families <value>`     | Family file with the paths to the gene tree and mapping files. More information [here](https://github.com/BenoitMorel/AleRax/wiki/Running-AleRax#families-file)|
+| `-f`, `--families <value>`     | Family file with the paths to the gene tree distributions and mapping files. More information [here](https://github.com/BenoitMorel/AleRax/wiki/Running-AleRax#families-file)|
 | `-s`, `--species-tree {filepath, random, MiniNJ}`     | Starting species tree. If the species tree is given as a file path, the corresponding file should contain one rooted bifurcating tree in newick format. `random` and `MiniNJ` generate a starting tree for species tree inference. `random` generates a random rooted species tree. `MiniNJ`infers a starting species tree from the gene trees with our distance method MiniNJ (see SpeciesRax paper). ) |
 | `-p`, `--prefix <value>`     | Output directory. This directory will be created. 
 | `-g, --gene-tree-samples <value>`  | Number of output reconciled gene tree samples per family. Default is `100`. |
@@ -70,7 +70,7 @@ Transfer highways:
   * the path to the gene tree distribution (a file with one newick string per line) 
   * the path to the gene to species mapping file (see this [page](https://github.com/BenoitMorel/GeneRax/wiki/Gene-to-species-mapping) from the GeneRax wiki)
 
-Please note that GeneRax only supports taxon names that [raxml-ng](https://github.com/amkozlov/raxml-ng/) supports: in particular, taxon labels with spaces, tabs, newlines, commas, colons, semicolons and parenthesis are invalid.
+Please note that AleRax only supports taxon names that [raxml-ng](https://github.com/amkozlov/raxml-ng/) supports: in particular, taxon labels with spaces, tabs, newlines, commas, colons, semicolons and parentheses are invalid.
 
 
 Example:
@@ -106,7 +106,7 @@ bacteria
 bacteria1
 eukaryota
 ```
-then `bacteria1` will have another set of probabilities than the rest of the nodes under `bacteria`.
+then `bacteria1` will have another set of probabilities than the rest of the nodes under `bacteria`. 
 
 If you don't provide the root of the species tree in `categories.txt`, it will automatically be added.
 
