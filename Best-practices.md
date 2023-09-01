@@ -23,3 +23,17 @@ A great feature of AleRax is that it can sample `n` reconciled gene trees per fa
 
 (this is not specific to AleRax! All other reconciliation tools have the same limitations, as far as I know)
 
+# Parallelization
+
+AleRax is parallelized with MPI, which means that you can also run it on distributed-memory systems (e.g. clusters), by calling it with
+```
+mpiexec -np NUMBER_OF_CORES alerax [args]
+```
+
+The optimal number of cores is the minimum between:
+* the number of cores that you have on your hardware (don't try to parallelize with 20 cores on your laptop, it will only slow down the execution)
+* the maximum number of cores for which AleRax will be parallel efficient. This number depends on the number of gene families and on their sizes. When you run AleRax, it will estimate this number for you and output it in the logs (e.g. `Recommended maximum number of cores: 16`). 
+
+In practice, you can also run AleRax with 10 and 20 cores (I just picked those two numbers arbitrarily, replace them if your own estimation) and check that the run with 20 cores is ~2x faster than the one with 10 cores. If not, then 20 is too much and you're wasting cores.
+
+
