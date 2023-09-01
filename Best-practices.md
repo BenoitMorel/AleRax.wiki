@@ -1,4 +1,4 @@
-I will list here a few advice about the best way to run AleRax or interpret the results
+I will list here personal comments about AleRax that do not really fit in the other pages of this wiki
 
 # Getting the gene tree distributions
 
