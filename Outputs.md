@@ -23,10 +23,14 @@ The `reconciliations` directory contains:
   * `FAM_perspecies_eventcount.txt`: the average over all samples of the values in `FAM_perspecieseventcount_SAMPLE`
   * `FAM_transfers.txt`: the average over all samples of the values in `FAM_transfers_SAMPLE.txt`
   * `FAM__consensus_50.newick`: the majority rule consensus tree of all sampled trees with support values on the branches (as labels)
-* The directory `reconciliations/origins`, with for each species branch, a file `SPECIES.txt` the number of genes (average over all sampled, summed over all families) coming from:
+* The directory `reconciliations/origins`, with for each species branch, a file `SPECIES.txt`, with the number of genes (average over all sampled, summed over all families) coming from:
   * vertical inheritance from the parent species, and the gene survived in the sister lineage (first line)
   * vertical inheritance from the parent species, and the gene did not survive in the sister lineage (second line)
   * horizontal gene transfer from the species indicated at the beginning of the line (all remaining lines)
+* `perspecies_eventcount.txt` the sum over all families of `FAM_perspecies_eventcount.txt` 
+* `transfers.txt` the sum over all families of `FAM_transfers.txt`
+
+
 
 
 
