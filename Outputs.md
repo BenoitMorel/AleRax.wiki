@@ -16,11 +16,18 @@ The `reconciliations` directory contains:
 * The directory `reconciliations/all`, with information about specific samples of gene families:
   * `FAM_SAMPLE.xml` is one reconciled gene tree in RecPhyloXLM format, that can be visualized with ThirdKind.
   * `FAM_eventcount_SAMPLE.txt` is the count of each type of event
-  * `FAM.newick` all sampled gene trees, with one sample in newick format per line
+  * `FAM.newick` all sampled gene trees, with one sample in newick format per line. Branch lengths are in units of average number of substitutions per site.
   * `FAM_perspecieseventcount_SAMPLE`: number of events per species for this sample. "presence" is `1` if there is at least one copy and `0` else.
   * `FAM_transfers_SAMPLE.txt` is the list of pairs of species involved in a transfer, and the number of times they were involved
 * The directiory `reconciliations/summary`, with a summary of all sampled reconciliations of a gene family:
   * `FAM_perspecies_eventcount.txt`: the average over all samples of the values in `FAM_perspecieseventcount_SAMPLE`
   * `FAM_transfers.txt`: the average over all samples of the values in `FAM_transfers_SAMPLE.txt`
+  * `FAM__consensus_50.newick`: the majority rule consensus tree of all sampled trees with support values on the branches (as labels)
+* The directory `reconciliations/origins`, with for each species branch, a file `SPECIES.txt` the number of genes (average over all sampled, summed over all families) coming from:
+  * vertical inheritance from the parent species, and the gene survived in the sister lineage (first line)
+  * vertical inheritance from the parent species, and the gene did not survive in the sister lineage (second line)
+  * horizontal gene transfer from the species indicated at the beginning of the line (all remaining lines)
+
+
 
 # Transfer highways
