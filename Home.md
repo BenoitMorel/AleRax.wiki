@@ -5,3 +5,5 @@ Here, you can find all the information to:
 * [Run AleRax](https://github.com/BenoitMorel/AleRax/wiki/Running-AleRax)
 * [Understand AleRax' outputs](https://github.com/BenoitMorel/AleRax/wiki/Outputs)
 * [Ask questions about AleRax](https://groups.google.com/g/generaxusers), in the GeneRax google group
+
+Additionally, you might be interested to read a few comments and best practices that I'm listing [here](https://github.com/BenoitMorel/AleRax/wiki/Best-practices).
