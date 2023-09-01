@@ -4,10 +4,23 @@ AleRax creates an output directory into which all output files are saved. This p
 # Species tree inference
 
 AleRax outputs the results of the species tree inference step (if relevant) into the folder `species_trees`. This folder contains:
-* ` `: the starting species tree, before the species tree inference step (usually irrelevant).
-* `  `: the inferred species tree, after the species tree inference step. The reconciliation files use the (internal and terminal) labels of this tree to map the gene events to the nodes of the species tree.
-
+* `starting_species_tree.newick`: the starting species tree, before the species tree inference step (usually irrelevant).
+* `inferred_species_tree.newick`: the inferred species tree, after the species tree inference step. The reconciliation files use the (internal and terminal) labels of this tree to map the gene events to the nodes of the species tree.
+* `species_tree_support_kh.newick`: the inferred species tree with Kishino-Hasegawa support values between 0 and 1000. Be aware that those support values overestimate standard bootstrap support values. 
+* `species_tree_root_rell`: the inferred species tree, with for each branch, the number of bootstrapped sets of gene families (out of 1000) that support this branch as the species root.
 
 # Reconciliations
+
+
+The `reconciliations` directory contains:
+* The directory `reconciliations/all`, with information about specific samples of gene families:
+  * `FAM_SAMPLE.xml` is one reconciled gene tree in RecPhyloXLM format, that can be visualized with ThirdKind.
+  * `FAM_eventcount_SAMPLE.txt` is the count of each type of event
+  * `FAM.newick` all sampled gene trees, with one sample in newick format per line
+  * `FAM_perspecieseventcount_SAMPLE`: number of events per species for this sample. "presence" is `1` if there is at least one copy and `0` else.
+  * `FAM_transfers_SAMPLE.txt` is the list of pairs of species involved in a transfer, and the number of times they were involved
+* The directiory `reconciliations/summary`, with a summary of all sampled reconciliations of a gene family:
+  * `FAM_perspecies_eventcount.txt`: the average over all samples of the values in `FAM_perspecieseventcount_SAMPLE`
+  * `FAM_transfers.txt`: the average over all samples of the values in `FAM_transfers_SAMPLE.txt`
 
 # Transfer highways
