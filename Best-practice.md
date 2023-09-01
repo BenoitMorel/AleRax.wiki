@@ -1,0 +1,25 @@
+I will list here a few advice about the best way to run AleRax or interpret the results
+
+# Getting the gene tree distributions
+
+AleRax does not compute the gene tree distributions for you. You will have to use another tool for this. AleRax assumes that the gene tree distributions correspond to the posterior distribution under a given model of sequence evolution and for a given multiple sequence alignment. The best tools for this are Bayesian tree inference tools, such as MrBayes, PhyloBayes, etc. 
+
+A faster alternative is to generate ultra-fast bootstrap trees with IQTree-2, but i) it will most likely fail to sample many plausible trees (due to the nature of the local search used by IQTree) and ii) bootstrap trees are NOT a posterior distribution of trees. It can be used as a very rough approximation (one can expect that the most likely clades will appear more often than the least likely clades) but there is no guarantee that this approximation is good enough for your analysis. 
+
+# Reducing runtime and memory requirements
+
+For large analyses, you might run out of memory or the execution might take way too long. You can easily address the memory issue by using the option `--memory-savings`, which will however cost a slight runtime overhead. To reduce runtime, you can:
+* reduce the number of species/genomes (this is very unsatisfying but often greatly reduces the overall runtime)
+* get rid of the families with too large ccps (there is a `ccpdims.txt` file that sorts the families per size)
+* parallelize with `mpiexec -np number_of_cores alerax [args]`, ideally on a cluster
+
+# High support does not mean that the result is correct
+
+A great feature of AleRax is that it can sample `n` reconciled gene trees per family. If you recover a transfer (or duplication or loss) with only one sample out of 100, then this transfer is very unlikely to be the correct one. But be aware that the fact that a transfer is recovered by all samples does not necessarily mean that it really happened. Here is a non-exhaustive list of the potential causes for spurious results:
+* your input species tree is wrong
+* the gene families were not correctly clustered or some genes were not sampled 
+* DTL events are not the only source of gene tree - species tree incongruence (there might also be ILS, but AleRax does not model ILS)
+* the gene tree distribution does not cover the "true" gene tree (for instance, you ran MrBayes but the chains didn't converge, the model was not good enough, or the sequences were not correctly aligned)
+
+(this is not specific to AleRax! All other reconciliation tools have the same limitations, as far as I know)
+
