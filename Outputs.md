@@ -37,5 +37,10 @@ Those files are only generated if you ran AleRax with `--per-family-rates`. The 
 # Transfer highways
 
 If you enable transfer highway inference, AleRax with generate a directory `highways` with:
-
 TODO
+
+# miscellaneous
+
+* `per_fam_likelihoods.txt`: the likelihood of each gene family
+* `ccps/`: AleRax stores the CCPs in a custom binary format there
+* `ccpdim.txt`: The list of all family CCP sizes (useful to see which families cost a lot of memory/runtime)
