@@ -30,8 +30,12 @@ The `reconciliations` directory contains:
 * `perspecies_eventcount.txt` the sum over all families of `FAM_perspecies_eventcount.txt` 
 * `transfers.txt` the sum over all families of `FAM_transfers.txt`
 
+# Model parameters
 
-
-
+Those files are only generated if you ran AleRax with `--per-family-rates`. The directory `model_parameters` contains for each gene family the DTL parameters (the first line indicates the order of the probabilities). Note that the S parameter is not indicated and is always equal to `1.0`. If `D` is `0.5`, that means that a speciation is twice more likely than a duplication event.
 
 # Transfer highways
+
+If you enable transfer highway inference, AleRax with generate a directory `highways` with:
+
+TODO
