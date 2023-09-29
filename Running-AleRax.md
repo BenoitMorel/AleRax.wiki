@@ -1,5 +1,10 @@
 Note that some links point to [GeneRax](https://github.com/BenoitMorel/GeneRax) wiki pages. This is because AleRax and GeneRax often use the same conventions.
 
+# Before running AleRax
+
+AleRax takes as input, for each gene family, a distribution of gene trees (in practice, a list of trees), ideally computed with a Bayesian inference tool (MrBayes, PhyloBayes, RevBayes, etc.) from the corresponding gene multiple sequence alignment. If you provide a species tree, it must be rooted.
+
+
 # Command line interface
 
 To parallelize computations, please call `AleRax` with `mpiexec`. (`mpiexec -np NUMBER_OF_CORES build/bin/alerax [arguments]`).
