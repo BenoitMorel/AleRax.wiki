@@ -114,4 +114,32 @@ then `bacteria1` will have another set of probabilities than the rest of the nod
 If you don't provide the root of the species tree in `categories.txt`, it will automatically be added.
 
 
+# Statistical test of different species tree candidates
+
+You can use AleRax to test different species trees (or different species tree root positions) using statistical tests implemented in [consel](https://pubmed.ncbi.nlm.nih.gov/11751242/). Run AleRax on different species trees, for instance using:
+```
+alerax -f families.txt -s tree1.newick --species-tree-search SKIP -p runtree1
+alerax -f families.txt -s tree2.newick --species-tree-search SKIP -p runtree2
+alerax -f families.txt -s tree3.newick --species-tree-search SKIP -p runtree3
+```
+
+AleRax will produce three output directories, that can be analyzed with the [python script](https://github.com/BenoitMorel/AleRax/blob/main/scripts/generate_consel_file.py) that we provide in the github repository as follow:
+```
+python generate_consel_file.py consel.txt runtree1 runtree2 runtree3
+```
+The script will generate a file (`consel.txt`) with the per-family likelihoods of each tree and indicate how to analyze it with consel (just follow the instructions from the logs). Consel must be installed.
+
+Here is an example of the output:
+```
+# rank item    obs     au     np |     bp     pp     kh     sh    wkh    wsh |
+#    1    3  -47.9  0.913  0.871 |  0.866  1.000  0.873  0.954  0.873  0.954 |
+#    2    2   47.9  0.127  0.120 |  0.124  2e-21  0.127  0.209  0.127  0.210 |
+#    3    1   90.4  0.015  0.009 |  0.010  5e-40  0.013  0.024  0.013  0.024 |
+```
+The item column indicates the position of each run. In this example, item 3 corresponds to runtree3 and to the first line (rank 1 item 3). Please check the consel documentation for a description of the statistical tests and how to interpret them. 
+
+
+
+
+
 
