@@ -125,7 +125,7 @@ alerax -f families.txt -s tree3.newick --species-tree-search SKIP -p runtree3
 
 AleRax will produce three output directories, that can be analyzed with the [python script](https://github.com/BenoitMorel/AleRax/blob/main/scripts/generate_consel_file.py) that we provide in the github repository as follow:
 ```
-python generate_consel_file.py consel.txt runtree1 runtree2 runtree3
+python scripts/generate_consel_file.py consel.txt runtree1 runtree2 runtree3
 ```
 The script will generate a file (`consel.txt`) with the per-family likelihoods of each tree and indicate how to analyze it with consel (just follow the instructions from the logs). Consel must be installed.
 
