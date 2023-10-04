@@ -26,7 +26,7 @@ Reconciliation model:
 |---------------------------|-----------|
 | `-r`, `--rec-model {UndatedDL, UndatedDTL}`     | The probabilistic model used to compute the reconciliation likelihood. UndatedDL accounts for duplication and losses. UndatedDTL also accounts for horizontal gene transfers. Default is UndatedDTL. |
 | `--per-family-rates` | Each family will have its own DTL probabilities. Not compatible with `--per-species-rates` nor `--species-categories`| 
-| `--per-species-rates` | Each species will have its own DTL probabilities. Not compatible with `--per-family-rates` nor `--species-categories` | 
+| `--per-species-rates` | Each species will have its own DTL probabilities. Not compatible with `--per-family-rates` nor `--species-categories`. It won't be used for the species tree search. Note that this option will substantially slow down your analysis. | 
 | `--species-categories <filepath>`  | File that defines species subtrees that share the same DTL probabilities. Not compatible with `--per-family-rates` nor `--per-species-rates`.  More information [here](https://github.com/BenoitMorel/AleRax/wiki/Running-AleRax#--species-categories-file)|
 | `--transfer-constraint {NONE, PARENTS, RELDATED}`  | Define horizontal gene transfer constraints for the receiving species. `NONE` allows transfers to any species. `PARENT` (default value) forbids transfers to parents species. `RELDATED` forbids transfers to the past and requires the species tree to be relatively dated (TODO document!)  |
 | `--prune-species-tree` | Activate pruned species tree mode. Recommended for species tree inference in presence of missing data that is not due to gene losses. |
