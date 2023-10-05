@@ -9,7 +9,7 @@ This page describes several standard use cases. Note that all command lines shou
 
 Our example dataset consists of 8 gene families covering 13 primate species (extracted from the ENSEMBL database). I have sampled 1000 gene trees per gene family using MrBayes. The example data can be found under `data/primates/`. I also provide the reference rooted species tree.
 
-In practice, you will have to run Bayesian gene tree inference yourself, with your favorite tool (e.g. PhyloBayes, MrBayes, etc.) to generate a distribution of trees (we recommend at least 1000) for _each_ gene family. 
+In practice, for your own analyses, you will have to run Bayesian gene tree inference yourself, with your favorite tool (e.g. PhyloBayes, MrBayes, etc.) to generate a distribution of trees (we recommend at least 1000) for _each_ gene family. 
 
 # Gene tree reconciliation
 
