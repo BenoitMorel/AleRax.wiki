@@ -54,13 +54,37 @@ The support is a value between 0 (no bootstrap supports this root position) and 
 
 # Species tree statistical tests
 
-The different support values that we provide in AleRax are quite primitive. If you have several alternative species trees or species tree root positions that you want to test, we recommend to run AleRax on each of them separately, such that AleRax optimizes the model parameters for each candidate, and to then use a tool such as [CONSEL](https://pubmed.ncbi.nlm.nih.gov/11751242/) to compare the different runs. CONSEL usually takes as input the per-site likelihoods of different trees computed from the same MSA. Here, we'll give it per-family likelihoods for different species trees. AleRax outputs the per-family likelihoods into `per_fam_likelihoods.txt`, but we provide a script to do the job for you. In this example we will compare three root positions for the primate species tree (the true root, rooting at Pongo Abeli, and rooting at Homo Sapiens).
+The different support values that we provide in AleRax are quite primitive. If you have several alternative species trees or species tree root positions that you want to test, we recommend to run AleRax on each of them separately, such that AleRax optimizes the model parameters for each candidate, and to then use a tool such as [CONSEL](https://pubmed.ncbi.nlm.nih.gov/11751242/) to compare the different runs. CONSEL usually takes as input the per-site (log) likelihoods of different trees computed from the same MSA. Here, we'll give it per-family likelihoods for different species trees. AleRax outputs the per-family likelihoods into `per_fam_likelihoods.txt`, but we provide a script to do the job for you. In this example we will compare three root positions for the primate species tree (the true root, rooting at Pongo Abeli, and rooting at Homo Sapiens). We run AleRax on the three corresponding species tree files (with different output directories!!!!) and we do not sample any gene trees because we only need the per-family likelihoods.
 
 ```
-alerax -f data/primates/primate_families.txt -s data/primates/speciesTree.newick -o output_testTrue --gene-tree-samples 0
-alerax -f data/primates/primate_families.txt -s data/primates/pongoRootSpeciesTree.newick -o output_testPongo --gene-tree-samples 0
-alerax -f data/primates/primate_families.txt -s data/primates/homoRootSpeciesTree.newick -o output_testHomo --gene-tree-samples 0
+alerax -f data/primates/primate_families.txt -s data/primates/speciesTree.newick -p output_testTrue --gene-tree-samples 0
+alerax -f data/primates/primate_families.txt -s data/primates/pongoRootSpeciesTree.newick -p output_testPongo --gene-tree-samples 0
+alerax -f data/primates/primate_families.txt -s data/primates/homoRootSpeciesTree.newick -p output_testHomo --gene-tree-samples 0
 ```
+
+Then we can run a script to generate the input file for consel (`consel.txt`):
+```
+python scripts/generate_consel_file.py consel.txt output_testTrue/ output_testHomo/ output_testPongo/
+```
+
+The script will tell you which run corresponds to which item in consel:
+![](https://github.com/BenoitMorel/AleRax/blob/main/data/img/screenshot_generate_consel.png)
+
+You can then run consel (but you have to install consel yourself):
+```
+makermt --puzzle consel.txt
+consel consel.rmt
+catpv consel.pv
+```
+
+I get the following output, indicating a high support for the correct root:
+![](https://github.com/BenoitMorel/AleRax/blob/main/data/img/screenshot_consel.png)
+
+
+
+
+
+
 
 
 # Estimating per-family DTL rates
