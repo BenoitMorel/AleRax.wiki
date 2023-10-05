@@ -2,6 +2,7 @@
 
 AleRax takes as input, for each gene family, a distribution of gene trees (in practice, a list of trees), ideally computed with a Bayesian inference tool (MrBayes, PhyloBayes, RevBayes, etc.) from the corresponding gene multiple sequence alignment. If you provide a species tree, it must be rooted.
 
+If you are a new user, I strongly recommend reading the [tutorial](https://github.com/BenoitMorel/AleRax/wiki/Tutorial-and-examples) with several standard examples.
 
 # Command line interface
 
