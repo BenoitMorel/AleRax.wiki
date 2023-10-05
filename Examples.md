@@ -52,11 +52,15 @@ You can find other files in the same directories with support information. For i
 The support is a value between 0 (no bootstrap supports this root position) and 1000 (all bootstraps support this position). Note that RELL tends to overestimate the support values. The support values are attached to the branches at which the root could be placed. The two branches around the inferred root have the same value (here `669`) corresponding to the support for the inferred root. In this example, the terminal branch that leads to Pongo Abeli is the second best supported root position (`298`), which is most likely due to the fact that we have very few families to have a good support for the true position. 
 
 
+# Species tree statistical tests
 
+The different support values that we provide in AleRax are quite primitive. If you have several alternative species trees or species tree root positions that you want to test, we recommend to run AleRax on each of them separately, such that AleRax optimizes the model parameters for each candidate, and to then use a tool such as [CONSEL](https://pubmed.ncbi.nlm.nih.gov/11751242/) to compare the different runs. CONSEL usually takes as input the per-site likelihoods of different trees computed from the same MSA. Here, we'll give it per-family likelihoods for different species trees. AleRax outputs the per-family likelihoods into `per_fam_likelihoods.txt`, but we provide a script to do the job for you. In this example we will compare three root positions for the primate species tree (the true root, rooting at Pongo Abeli, and rooting at Homo Sapiens).
 
-
-
-# Statistical tests
+```
+alerax -f data/primates/primate_families.txt -s data/primates/speciesTree.newick -o output_testTrue --gene-tree-samples 0
+alerax -f data/primates/primate_families.txt -s data/primates/pongoRootSpeciesTree.newick -o output_testPongo --gene-tree-samples 0
+alerax -f data/primates/primate_families.txt -s data/primates/homoRootSpeciesTree.newick -o output_testHomo --gene-tree-samples 0
+```
 
 
 # Estimating per-family DTL rates
