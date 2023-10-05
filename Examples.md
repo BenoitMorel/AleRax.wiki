@@ -77,7 +77,7 @@ consel consel.rmt
 catpv consel.pv
 ```
 
-I get the following output, indicating a high support for the correct root:
+I get the following output, indicating a high support for the correct root (item 1):
 ![](https://github.com/BenoitMorel/AleRax/blob/main/data/img/screenshot_consel.png)
 
 
