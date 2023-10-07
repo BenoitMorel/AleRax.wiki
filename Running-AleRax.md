@@ -18,7 +18,7 @@ General commands:
 | `-p`, `--prefix <value>`     | Output directory. This directory will be created. 
 | `-g, --gene-tree-samples <value>`  | Number of output reconciled gene tree samples per family. Default is `100`. |
 | `--seed <value>`  | Random seed. Default is 123. |
-
+| `--memory-savings`  | Set this parameter if you run out of memory. AleRax will save intermediate results to the disk instead of keeping it in RAM (this costs ~20% runtime overhead). |
 
 
 Reconciliation model:
