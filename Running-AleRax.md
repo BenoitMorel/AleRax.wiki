@@ -52,7 +52,7 @@ Trimming:
 |---------------------------|-----------|
 | `--min-covered-species <value>`  | Filter out the families that cover strictly less than `value` species. Default is `4` |
 | `--max-clade-split-ratio <value>`  | Filter out families such that `ccp_size` / `gene_tree_size`  < `value1. The rational is that families with too many clades in their CCPs are not that informative and slow down computations. Default is `-1.0` (no filtering) |
-| `--trim-family-ratio <proportion>`  | Filter out a proportion of the families with the highest CCP sizes. Default is `0.0`, max is `1.0`). This mostly exists for experimental purposes.  |
+| `--trim-ratio <proportion>`  | Filter out a proportion of the families with the highest CCP sizes. Default is `0.0`, max is `1.0`). This mostly exists for experimental purposes.  |
 
 
 
