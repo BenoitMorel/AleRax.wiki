@@ -1,6 +1,7 @@
 You need to specify the mappings from gene leaves to species leaves.
 We currently support three formats (they are auto-detected at runtime).
 If you want us to support more formats, please open an issue.
+This page lists examples of the supported mapping file formats.
 
 ## Species-genes mapping file (PHYLDOG format)
 
@@ -30,7 +31,7 @@ species3:gene5
 
 ## Genes-species mapping file (TreeRecs format)
 
-
+Species tree:
 ```
 ((species1, species2), species3);
 ```
