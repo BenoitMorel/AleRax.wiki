@@ -3,6 +3,21 @@ We currently support three formats (they are auto-detected at runtime).
 If you want us to support more formats, please open an issue.
 
 ## Species-genes mapping file (PHYLDOG format)
+
+Species tree: 
+
+```
+((species1, species2), species3);
+```
+
+Gene tree distribution:
+```
+((gene1, gene2), (gene3, gene4), (gene5, gene6));
+((gene1, gene3), (gene2, gene4), (gene5, gene6));
+((gene1, gene2), (gene3, gene5), (gene4, gene6));
+```
+
+PHYLDOG-format mapping file:
 ```
 species1:gene1;gene2;gene3
 species2:gene4;gene6
@@ -10,7 +25,24 @@ species3:gene5
 ```
 
 
+
+
+
 ## Genes-species mapping file (TreeRecs format)
+
+
+```
+((species1, species2), species3);
+```
+
+Gene tree distribution:
+```
+((gene1, gene2), (gene3, gene4), (gene5, gene6));
+((gene1, gene3), (gene2, gene4), (gene5, gene6));
+((gene1, gene2), (gene3, gene5), (gene4, gene6));
+```
+
+TreeRecs-format mapping file:
 ```
 gene1 species1
 gene2 species1
