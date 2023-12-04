@@ -18,6 +18,7 @@ Gene tree distribution:
 ((gene1, gene2), (gene3, gene5), (gene4, gene6));
 ```
 
+
 PHYLDOG-format mapping file:
 ```
 species1:gene1;gene2;gene3
