@@ -28,9 +28,9 @@ Reconciliation model:
 |    Command                |  Comment  |
 |---------------------------|-----------|
 | `-r`, `--rec-model {UndatedDL, UndatedDTL}`     | The probabilistic model used to compute the reconciliation likelihood. UndatedDL accounts for duplication and losses. UndatedDTL also accounts for horizontal gene transfers. Default is UndatedDTL. |
-| `--per-family-rates` | Each family will have its own DTL probabilities. Not compatible with `--per-species-rates` nor `--species-categories`| 
-| `--per-species-rates` | Each species will have its own DTL probabilities. Not compatible with `--per-family-rates` nor `--species-categories`. It won't be used for the species tree search. Note that this option will substantially slow down your analysis. | 
-| `--species-categories <filepath>`  | File that defines species subtrees that share the same DTL probabilities. Not compatible with `--per-family-rates` nor `--per-species-rates`.  More information [here](https://github.com/BenoitMorel/AleRax/wiki/Running-AleRax#--species-categories-file)|
+| `--per-family-rates` | Each family will have its own DTL probabilities. Not compatible with `--per-species-rates` nor `--param-opt-classes`| 
+| `--per-species-rates` | Each species will have its own DTL probabilities. Not compatible with `--per-family-rates` nor `--param-opt-classes`. It won't be used for the species tree search. Note that this option will substantially slow down your analysis. | 
+| `--param-opt-classes <filepath>`  | File that defines species subtrees that share the same D, T, or L probabilities. Not compatible with `--per-family-rates` nor `--per-species-rates`.  More information [here](https://github.com/BenoitMorel/AleRax/wiki/Running-AleRax#--param-opt-classes)|
 | `--transfer-constraint {NONE, PARENTS, RELDATED}`  | Define horizontal gene transfer constraints for the receiving species. `NONE` allows transfers to any species. `PARENT` (default value) forbids transfers to parents species. `RELDATED` forbids transfers to the past and requires the species tree to be relatively dated (TODO document!)  |
 | `--prune-species-tree` | Activate pruned species tree mode. Recommended for species tree inference in presence of missing data that is not due to gene losses. |
 | `--no-tl` | Disable TL events (only relevant for the `UndatedDTL model`). Makes the computations ~4x faster, but TL (transfer-loss) events won't be considered. |
@@ -95,28 +95,20 @@ gene_tree = mrbayes_trees_3.newick
 mapping = mapping_file_3.link
 ```
 
-# --species-categories file
+# --param-opt-classes file
 
-`--species-categories categories.txt` allows you to define species subtrees that will share the same DTL rates. For instance, if the species tree is:
+`--param-opt-classes categories.txt` allows you to define species subtrees that will share the same D, T, or L rates. For instance, if the species tree is:
 ```
 (((bacteria1,bacteria2),bacteria3)bacteria,((eukaryota1,eukaryota2),eukaryota3)eukaryota);
 ``` 
 and the content of `categories.txt` is:
 ```
-bacteria
-eukaryota
+bacteria T
+eukaryota DTL
 ```
-Then all species nodes under `bacteria` will share the same DTL probabilities, and all species nodes under `eukaryota` will share another set of DTL probabilities, allowing Bacteria and Eukaryota to be duplicated/lost/transferred at different rates.
+Then all species nodes under `bacteria` will share the same T probabilities (but the D and L probabilities will be shared with the nodes under the root), and all species nodes under `eukaryota` will share the same set of D, of T, and of L probabilies.
 
-If you use the following file instead:
-```
-bacteria
-bacteria1
-eukaryota
-```
-then `bacteria1` will have another set of probabilities than the rest of the nodes under `bacteria`. 
-
-If you don't provide the root of the species tree in `categories.txt`, it will automatically be added.
+If you don't provide the root of the species tree in `categories.txt`, it will automatically be added with "DTL".
 
 
 # Statistical test of different species tree candidates
