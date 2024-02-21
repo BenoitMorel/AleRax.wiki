@@ -135,6 +135,15 @@ Here is an example of the output:
 ```
 The item column indicates the position of each run. In this example, item 3 corresponds to runtree3 and to the first line (rank 1 item 3). Please check the consel documentation for a description of the statistical tests and how to interpret them. 
 
+# Checkpoints
+
+If you stop AleRax (or if you cluster does), you can restart it by re-running the exact same command. AleRax will restart from the last checkpoint. We currently save checkpoints:
+- each time a better species tree is found
+- several times during the parameter optimization step
+- after each main step of the pipeline (species tree optimization, model parameter optimization, speciation order estimation, highway inference, etc.)
+
+Checkpoints were introduced very recently. If you encounter any issue with it, please send us a report of the problem!
+
 
 
 
