@@ -35,7 +35,7 @@ Reconciliation model:
 | `--speciation-probability-categories <value>`  | Set the number of gamma categories for the speciation probabilities: each category will have a different multiplier for the speciation probabilities. Default is `1`. The runtime is linear to the number of categories. This is an experimental parameter, there is no evidence that it improves the inference accuracy.|
 | `--gene-tree-rooting {UNIFORM, ROOTED}`  | If set to `UNIFORM` (default value): gene trees are considered as unrooted, even if the input gene trees are rooted. If set to `ROOTED` the input gene trees must be rooted and AleRax will not consider the alternative root positions.|
 | `--fraction-missing-file <filepath>`  | File with per-species fraction of missing genes (TODO: document) |
-| `--origination {UNIFORM, ROOT, LCA, OPTIMIZE} ` | Indicates how to set the origination probabilities. `UNIFORM` (default value) sets  the same origination probability for each species. `ROOT` only allows origination from the root of the species tree. `LCA` only allows origination from the lowest common ancestor of the species that are covered by the gene family. `OPTIMIZE` allows origination probabilities to be estimated, similarly to the DTL probabilities. Please check this [section]()|
+| `--origination {UNIFORM, ROOT, LCA, OPTIMIZE} ` | Indicates how to set the origination probabilities. `UNIFORM` (default value) sets  the same origination probability for each species. `ROOT` only allows origination from the root of the species tree. `LCA` only allows origination from the lowest common ancestor of the species that are covered by the gene family. `OPTIMIZE` allows origination probabilities to be estimated, but only when used in combination with `--model-parametrization`. Please check this [section](https://github.com/BenoitMorel/AleRax/wiki/Running-AleRax#estimating-origination-probabilities)|
 | `--per-family-rates` | DEPRECATED: see `--model-parametrization` | 
 | `--per-species-rates` | DEPRECATED: see `--model-parametrization` | 
 
@@ -166,7 +166,11 @@ Checkpoints were introduced very recently. If you encounter any issue with it, p
 
 # Estimating origination probabilities
 
+By default, origination probabilities (the probability that a gene originated at a given species branch) are uniform among the species tree branches. Estimating those probabilities requires two arguments:
+- `--origination OPTIMIZE`: adds the origination probabilities to the set of parameters to estimate (but by default, model parameters are global to all species, so this is not enough to actually estimate them).
+- `--model-parametrization` with either `PER-SPECIES`, `ORIGINATION-PER-SPECIES`, or a parametrization file, in which you can use the parameter `O`.  
 
+The origination probability is always the last probability (the last column) in the output model parameter file.
 
 
 
