@@ -64,9 +64,9 @@ Transfer highways:
 |    Command                |  Comment  |
 |---------------------------|-----------|
 | `--highways`  | Enables transfer highway inference. |
-| `--highway-candidate-file <filepath>`  | A file with the list of highway candidates to test (see above).|
-| `--highway-candidate-step1 <NUMBER>`  | The number of highways to test in the first step of the heuristic (see above). |
-| `--highway-candidate-step2 <NUMBER>`  | The number of highways to test in the first step of the heuristic (see above). |
+| `--highway-candidate-file <filepath>`  | A file with the list of highway candidates to test (see [above](https://github.com/BenoitMorel/AleRax/wiki/Running-AleRax#transfer-highways)).|
+| `--highway-candidate-step1 <NUMBER>`  | The number of highways to test in the first step of the heuristic (see [above](https://github.com/BenoitMorel/AleRax/wiki/Running-AleRax#transfer-highways)). |
+| `--highway-candidate-step2 <NUMBER>`  | The number of highways to test in the second step of the heuristic (see [above](https://github.com/BenoitMorel/AleRax/wiki/Running-AleRax#transfer-highways)). |
 
 
 
@@ -175,8 +175,12 @@ The origination probability is always the last probability (the last column) in 
 
 # Transfer highways
 
-To infer the highways, AleRax implements a heuristic that runs the following step:
-* 
+A transfer highway is a pair of species with a high transfer probability. By default, AleRax assumes that all pairs of species have the same transfer probability. Highways relax this constraint by allowing a few pairs (the highway candidates) to have their transfer probability estimated with maximum likelihood. 
+
+To infer transfer highways, AleRax implements a heuristic that runs the following step:
+* Step 1: Selection of the initial candidates. By default, AleRax reconciles the gene trees with the species tree (without highway) and assign a score to each pair of species, based on their ancestral genome size and on the number of genes transferred from the first to the second. Then, it only keeps the `n` pairs with the highest score for the next step. `n` can be set with `--highway-candidate-step1 <number>`. Alternatively, a highway candidate file can be provided with a list of candidates to tests (see above).
+* Step 2: Pre-filtering of the candidates: for each highway candidate, AleRax adds the highway to the model with a low highway probability and computes the new likelihood. If the likelihood increases, then the highway is kept for the next step. The candidates that pass the test are sorted by likelihood, and AleRax only keeps the `m` best candidates for the next step. `m` can be set with `--highway-candidate-step2 <number>`.  
+* Step 3: All highway candidates are simultaneously added to the model, and AleRax estimates their highway probabilities using gradient descent (or any other optimization algorithm used for model parameter optimization). 
 
 By default, AleRax runs a heuristic to automatically detect highways from all possible species pairs. In 
 
