@@ -64,9 +64,11 @@ Transfer highways:
 |    Command                |  Comment  |
 |---------------------------|-----------|
 | `--highways`  | Enables transfer highway inference. |
-| `--highway-candidates-file <filepath>`  | TODO document|
-| `--highway-candidates-step1 <filepath>`  | TODO document |
-| `--highway-candidates-step2 <filepath>`  | TODO document |
+| `--highway-candidate-file <filepath>`  | TODO document|
+| `--highway-candidate-step1 <filepath>`  | TODO document |
+| `--highway-candidate-step2 <filepath>`  | TODO document |
+
+The
 
 
 
