@@ -64,9 +64,9 @@ Transfer highways:
 |    Command                |  Comment  |
 |---------------------------|-----------|
 | `--highways`  | Enables transfer highway inference. |
-| `--highway-candidate-file <filepath>`  | A file with the list of highway candidates to test (see [above](https://github.com/BenoitMorel/AleRax/wiki/Running-AleRax#transfer-highways)).|
-| `--highway-candidate-step1 <NUMBER>`  | The number of highways to test in the first step of the heuristic (see [above](https://github.com/BenoitMorel/AleRax/wiki/Running-AleRax#transfer-highways)). |
-| `--highway-candidate-step2 <NUMBER>`  | The number of highways to test in the second step of the heuristic (see [above](https://github.com/BenoitMorel/AleRax/wiki/Running-AleRax#transfer-highways)). |
+| `--highway-candidate-file <filepath>`  | A file with the list of highway candidates to test (see [below](https://github.com/BenoitMorel/AleRax/wiki/Running-AleRax#transfer-highways)).|
+| `--highway-candidate-step1 <NUMBER>`  | The number of highways to test in the first step of the heuristic (see [below](https://github.com/BenoitMorel/AleRax/wiki/Running-AleRax#transfer-highways)). |
+| `--highway-candidate-step2 <NUMBER>`  | The number of highways to test in the second step of the heuristic (see [below](https://github.com/BenoitMorel/AleRax/wiki/Running-AleRax#transfer-highways)). |
 
 
 
@@ -182,7 +182,19 @@ To infer transfer highways, AleRax implements a heuristic that runs the followin
 * Step 2: Pre-filtering of the candidates: for each highway candidate, AleRax adds the highway to the model with a low highway probability and computes the new likelihood. If the likelihood increases, then the highway is kept for the next step. The candidates that pass the test are sorted by likelihood, and AleRax only keeps the `m` best candidates for the next step. `m` can be set with `--highway-candidate-step2 <number>`.  
 * Step 3: All highway candidates are simultaneously added to the model, and AleRax estimates their highway probabilities using gradient descent (or any other optimization algorithm used for model parameter optimization). 
 
-By default, AleRax runs a heuristic to automatically detect highways from all possible species pairs. In 
+In step 1, the higwhay candidate file has the following syntax, where each entry is a node label in the input species tree:
+```
+from_1, to_1 
+from_2, to_2
+from_3, to_3
+etc.
+```
+Users can also replace a label with the wildcard `*`, for instance:
+```
+Bacteria, *
+*, Eukaryota
+```
+will test the highways from from the branch `Bacteria` to all other species, and from all species to the branch `Eukaryota`. Time-inconsistent transfers are skipped.
 
 
 
