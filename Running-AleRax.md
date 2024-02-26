@@ -36,6 +36,7 @@ Reconciliation model:
 | `--gene-tree-rooting {UNIFORM, ROOTED}`  | If set to `UNIFORM` (default value): gene trees are considered as unrooted, even if the input gene trees are rooted. If set to `ROOTED` the input gene trees must be rooted and AleRax will not consider the alternative root positions.|
 | `--fraction-missing-file <filepath>`  | File with per-species fraction of missing genes (TODO: document) |
 | `--origination {UNIFORM, ROOT, LCA, OPTIMIZE} ` | Indicates how to set the origination probabilities. `UNIFORM` (default value) sets  the same origination probability for each species. `ROOT` only allows origination from the root of the species tree. `LCA` only allows origination from the lowest common ancestor of the species that are covered by the gene family. `OPTIMIZE` allows origination probabilities to be estimated, but only when used in combination with `--model-parametrization`. Please check this [section](https://github.com/BenoitMorel/AleRax/wiki/Running-AleRax#estimating-origination-probabilities)|
+| `--rec-opt ALGO` | Set the algorithm used to optimized model parameters. By default, AleRax uses gradient descent. AleRax provides `GRADIENT`, `SIMPLEX`, `GSL_SIMPLEX`, and `LBFGSB`. `GSL_SIMPLEX` is only available if you have GSL installed.| 
 | `--per-family-rates` | DEPRECATED: see `--model-parametrization` | 
 | `--per-species-rates` | DEPRECATED: see `--model-parametrization` | 
 
