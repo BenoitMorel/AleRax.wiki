@@ -32,7 +32,9 @@ The `reconciliations` directory contains:
 
 # Model parameters
 
-Those files are only generated if you ran AleRax with `--per-family-rates`. The directory `model_parameters` contains for each gene family the DTL parameters (the first line indicates the order of the probabilities). Note that the S parameter is not indicated and is always equal to `1.0`. If `D` is `0.5`, that means that a speciation is twice more likely than a duplication event.
+The model parameters (duplication, loss, transfer, and origination probabilities) are located under the directory `model_parameters`. AleRax generates one file per family if the parameters are estimated for each family separately, and one single file otherwise. A parameter file contains one line per species branch, with its corresponding D,L,T, and O probabilities (in this order, and without T if UndatedDL model is used instead of UndatedDTL, and without O if origination probabilities are not estimated).
+Note that the D,L,T values are not strictly probabilities. To obtain probabilities, you have to normalize with (1.0 + D + L + T), 1.0 being the speciation parameter. The origination probabilities are already normalized (their sum over the species is 1.0).
+
 
 # Transfer highways
 
