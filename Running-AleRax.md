@@ -64,11 +64,9 @@ Transfer highways:
 |    Command                |  Comment  |
 |---------------------------|-----------|
 | `--highways`  | Enables transfer highway inference. |
-| `--highway-candidate-file <filepath>`  | TODO document|
-| `--highway-candidate-step1 <filepath>`  | TODO document |
-| `--highway-candidate-step2 <filepath>`  | TODO document |
-
-The
+| `--highway-candidate-file <filepath>`  | A file with the list of highway candidates to test (see above).|
+| `--highway-candidate-step1 <NUMBER>`  | The number of highways to test in the first step of the heuristic (see above). |
+| `--highway-candidate-step2 <NUMBER>`  | The number of highways to test in the first step of the heuristic (see above). |
 
 
 
@@ -174,6 +172,15 @@ By default, origination probabilities (the probability that a gene originated at
 - `--model-parametrization` with either `PER-SPECIES`, `ORIGINATION-PER-SPECIES`, or a parametrization file, in which you can use the parameter `O`.  
 
 The origination probability is always the last probability (the last column) in the output model parameter file.
+
+# Transfer highways
+
+To infer the highways, AleRax implements a heuristic that runs the following step:
+* 
+
+By default, AleRax runs a heuristic to automatically detect highways from all possible species pairs. In 
+
+
 
 
 
