@@ -28,7 +28,7 @@ Reconciliation model:
 |    Command                |  Comment  |
 |---------------------------|-----------|
 | `-r`, `--rec-model {UndatedDL, UndatedDTL}`     | The probabilistic model used to compute the reconciliation likelihood. UndatedDL accounts for duplication and losses. UndatedDTL also accounts for horizontal gene transfers. Default is UndatedDTL. |
-| `--model-parametrization <filepath> or <mode>`  | Defines which model parameters are shared among species or families (per-species rate, per-family rates, etc.) Moree information [here](https://github.com/BenoitMorel/AleRax/wiki/Running-AleRax#model-parametrization)|
+| `--model-parametrization <filepath> or <mode>`  | Defines which model parameters are shared among species or families (per species rates, per family rates, etc.) More information [here](https://github.com/BenoitMorel/AleRax/wiki/Running-AleRax#model-parametrization)|
 | `--transfer-constraint {NONE, PARENTS, RELDATED}`  | Define horizontal gene transfer constraints for the receiving species. `NONE` allows transfers to any species. `PARENT` (default value) forbids transfers to parents species. `RELDATED` forbids transfers to the past and requires the species tree to be relatively dated (TODO document!)  |
 | `--prune-species-tree` | Activate pruned species tree mode. Recommended for species tree inference in presence of missing data that is not due to gene losses. |
 | `--no-tl` | Disable TL events (only relevant for the `UndatedDTL model`). Makes the computations ~4x faster, but TL (transfer-loss) events won't be considered. |
@@ -101,7 +101,7 @@ mapping = mapping_file_3.link
 By default, AleRax assumes that all species and all families share the same model parameters (e.g. DTL probabilities). `--model-parametrization` allows to customize this behavior. Note that the modes that allow different rates for different species are not compatible with species tree inference.
 * `--model-parametrization GLOBAL`: each species has its own  set of DTL probabilities, common to all families.
 * `--model-parametrization PER-SPECIES`: each species branch has its own set of model parameters, common to all families.
-* `--model-parametrization PER-FAMILIES`: each family has its own set of model parameters, common to all species branches.
+* `--model-parametrization PER-FAMILY`: each family has its own set of model parameters, common to all species branches.
 * `--model-parametrization ORIGINATION-PER-SPECIES`: each species has its own set of origination probabilities, common to all families. The other model parameters (e.g. DTL probabilities) are common to all species and all families.
 * `--model-parametrization <parametrization_file>`: specify the set of species that share the same model parameters in the input file. The set of model parameters are common to all families (see above).
 
