@@ -85,9 +85,9 @@ I get the following output, indicating a high support for the correct root (item
 
 # Estimating per-family DTL probabilities
 
-By default, AleRax assumes that all families and all species have the same DTL probabilities. You can estimate the per-family DTL probabilities with `--per-family-rates`:
+By default, AleRax assumes that all families and all species have the same DTL probabilities. You can estimate the per-family DTL probabilities with `--model-parameterization PER-FAMILY`:
 ```
-alerax -f data/primates/primate_families.txt -s data/primates/speciesTree.newick -p output_familyrates --gene-tree-samples 100 --per-family-rates
+alerax -f data/primates/primate_families.txt -s data/primates/speciesTree.newick -p output_familyrates --gene-tree-samples 100 --model-parameterization PER-FAMILY
 ```
 
 You can check the different estimated DTL probabilities by looking in the directory `output_familyrates/model_parameters/`. For instance, `family_12270` gets the minimum D and T probabilities (10^-7) but a non-null loss rate, and `family_381` has a few gene transfers.
